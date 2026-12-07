@@ -1,18 +1,18 @@
 # Availability zones for primary region
 data "aws_availability_zones" "primary" {
-    region = aws.primary
+    region = var.primary_region
     state  = "available"
 }
 
 # Availability zones for secondary region
 data "aws_availability_zones" "secondary" {
-    region = aws.secondary
+    region = var.secondary_region
     state  = "available"
 }
 
 # AMI for Ubuntu Server 24.04 LTS
 data "aws_ami" "ubuntu_primary" {
-    region      = aws.primary
+    region      = var.primary_region
     most_recent = true
     owners      = ["099720109477"] # Canonical
 
@@ -34,7 +34,7 @@ data "aws_ami" "ubuntu_primary" {
 
 # AMIs for Ubuntu Server 24.04 LTS in secondary region
 data "aws_ami" "ubuntu_secondary" {
-    region      = aws.secondary
+    region      = var.secondary_region
     most_recent = true
     owners      = ["099720109477"] # Canonical
 
