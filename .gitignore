@@ -20,3 +20,9 @@ override.tf.json
 .terraformrc
 terraform.rc
 
+# SSH Key files
+*.pem
+
+# Terraform tfvars files
+*.tfvars
+*.tfvars.json
